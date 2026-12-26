@@ -1,15 +1,15 @@
-"""Baca naskah.txt, buat audio per baris (rekaman di suara/ atau edge-tts), lalu timeline.json."""
-import asyncio, json, math, os, subprocess, sys
+"""Baca naskah.txt, buat audio per baris (rekaman di suara/ atau Supertonic 3), lalu timeline.json."""
+import json, math, os, subprocess, sys
 FPS = 12
-# tokoh: (nama di caption, suara, kecepatan, nada)
+# tokoh: (nama di caption, suara bawaan Supertonic, kecepatan)
 SUARA = {
- 'N': ('',        'id-ID-ArdiNeural',  '-4%',  '+0Hz'),
- 'K': ('Kamu',    'id-ID-ArdiNeural',  '-8%',  '-8Hz'),
- 'D': ('Dion',    'id-ID-ArdiNeural',  '+10%', '+14Hz'),
- 'I': ('Ibu',     'id-ID-GadisNeural', '-12%', '-10Hz'),
- 'R': ('Rani',    'id-ID-GadisNeural', '+6%',  '+35Hz'),
- 'T': ('Bu Tini', 'id-ID-GadisNeural', '+8%',  '+6Hz'),
- 'P': ('Pak Darmo','id-ID-ArdiNeural', '-10%', '-22Hz'),
+ 'N': ('',          'M1', 1.00),
+ 'K': ('Kamu',      'M2', 1.00),
+ 'D': ('Dion',      'M3', 1.10),
+ 'I': ('Ibu',       'F1', 0.92),
+ 'R': ('Rani',      'F2', 1.08),
+ 'T': ('Bu Tini',   'F3', 1.08),
+ 'P': ('Pak Darmo', 'M4', 0.93),
 }
 def baca(path='naskah.txt'):
     rows, scene, bab = [], 'sendiri', ''
@@ -24,15 +24,15 @@ def baca(path='naskah.txt'):
     return rows
 def run(*a): return subprocess.run(a, check=True, capture_output=True, text=True).stdout
 def durasi(f): return float(run('ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f))
-async def tts(r, out):
-    import edge_tts
-    _, v, rate, pitch = SUARA[r['who']]
-    for coba in range(5):
-        try:
-            await edge_tts.Communicate(r['text'], v, rate=rate, pitch=pitch).save(out); return
-        except Exception as e:
-            if coba == 4: raise
-            print('ulang', r['id'], e); await asyncio.sleep(5*(coba+1))
+_mesin = None
+def tts(r, out):
+    global _mesin
+    if _mesin is None:
+        from supertonic import TTS
+        _mesin = TTS(auto_download=True)
+    _, v, speed = SUARA[r['who']]
+    wav, _ = _mesin.synthesize(r['text'], voice_style=_mesin.get_voice_style(voice_name=v), lang='id', speed=speed)
+    _mesin.save_audio(wav, out)
 def main():
     batas = float(os.environ.get('BATAS_DETIK') or 0)
     jeda = float(os.environ.get('JEDA') or 0.7)
@@ -41,11 +41,11 @@ def main():
     for r in baca():
         src = next((f'suara/{r["id"]}.{e}' for e in ('wav','mp3','m4a','ogg') if os.path.exists(f'suara/{r["id"]}.{e}')), None)
         if not src:
-            src = f'build/a/{r["id"]}.mp3'
+            src = f'build/a/{r["id"]}_tts.wav'
             if os.environ.get('TANPA_TTS'):
                 run('ffmpeg','-y','-f','lavfi','-i','anullsrc=r=24000:cl=mono','-t',str(len(r['text'].split())/2.3),src)
             else:
-                asyncio.run(tts(r, src))
+                tts(r, src)
         bicara = durasi(src)
         frames = math.ceil((bicara + jeda) * FPS)
         run('ffmpeg','-y','-i',src,'-af','aresample=48000,apad','-ac','1','-t',f'{frames/FPS:.6f}',f'build/a/{r["id"]}.wav')
