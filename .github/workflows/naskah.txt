@@ -1,0 +1,208 @@
+# Kursi Paling Ujung
+@sendiri
+N: Malam itu kamu duduk di kursi paling ujung. Bukan karena kamu suka di sana. Itu satu-satunya kursi yang tersisa.
+@reuni
+N: Reuni SMK, sembilan tahun setelah lulus. Semua datang membawa cerita. Jabatan baru, motor baru, rencana menikah di gedung.
+N: Di tengah meja ada Dion, teman sebangkumu dulu, yang suaranya selalu sampai lebih dulu daripada orangnya.
+D: Gue baru dapat proyek gede, Bro. Kenalan orang dalam. Peluang kayak gini nggak datang dua kali!
+N: Semua mengangguk. Lalu matanya menemukanmu.
+@dialog
+D: Eh, lu diam aja dari tadi. Kamu sekarang di mana?
+K: Masih di pasar. Jualan es.
+N: Ada jeda pendek. Jeda yang lebih menyakitkan daripada tawa. Lalu tawanya datang juga.
+@tawa
+D: Es? Dari dulu sampai sekarang masih ngangkat es?
+N: Kamu tersenyum dan mengangguk. Tanganmu yang kasar dan pecah-pecah kamu pindahkan ke bawah meja.
+@freezer
+N: Kamu tidak bilang apa-apa. Tidak soal enam freezer di belakang rumah. Tidak soal tiga pintu kontrakan yang cicilannya lunas bulan lalu.
+@pesan
+N: Dan tidak soal Dion, yang tiga jam lalu mengirim pesan ke ponselmu.
+D: Bro, bisa ketemu? Penting. Jangan bilang anak-anak.
+N: Untuk mengerti malam ini, kita harus mundur sembilan tahun.
+# Bab 1: Tujuh Puluh Ribu
+@pikul
+N: Umurmu sembilan belas. Ijazahmu masih wangi map plastik. Sudah sebelas lamaran kamu kirim, dan satu-satunya balasan ternyata penipuan berkedok biaya seragam.
+@ibu
+N: Ayahmu meninggal waktu kamu masih sekolah. Ibumu, Bu Sri, menggoreng tempe dan bakwan sejak pukul tiga pagi.
+I: Lamarannya belum ada kabar, Nak?
+K: Belum, Bu. Mungkin minggu depan.
+I: Ya sudah. Makan dulu. Jangan mikir sambil perut kosong.
+@rani
+R: Kak, lihat! Sepatuku mulutnya terbuka. Bisa ngomong sekarang.
+N: Adikmu tertawa. Kamu juga tertawa, tapi malamnya kamu tidak bisa tidur.
+@darmo
+P: Kamu kuat angkat berat?
+K: Kuat, Pak.
+N: Padahal kamu belum tahu.
+P: Jam tiga subuh sudah di sini. Tujuh puluh ribu sehari. Telat, pulang.
+@pikul
+N: Balok es dipikul, digergaji, dihancurkan, lalu diantar ke lapak ikan. Dari pukul tiga sampai sebelas siang.
+N: Hari pertama, pundakmu mati rasa. Hari ketiga, kulit jarimu terkelupas. Hari ketujuh, kamu pulang dan tertidur di lantai dengan sepatu bot masih terpasang.
+@ibu
+N: Ibumu melepas sepatu itu pelan-pelan. Kamu pura-pura tidur, karena kamu dengar dia menangis.
+I: Maafkan Ibu, Nak. Harusnya kamu masih bisa main.
+# Bab 2: Kaleng Biskuit
+@kaleng
+N: Di bulan kedua, ibumu meletakkan sebuah kaleng biskuit kosong di depanmu.
+I: Isi. Berapa saja. Yang penting tiap hari.
+K: Buat apa, Bu? Uang segini mau jadi apa?
+I: Ibu tidak tahu mau jadi apa. Tapi Ibu tahu rasanya butuh uang dan tidak punya apa-apa.
+N: Dia tidak perlu menjelaskan. Kamu ingat malam ayahmu dibawa ke rumah sakit, dan ibumu mengetuk pintu tetangga satu per satu.
+N: Kamu mulai mengisi. Lima belas ribu sehari. Kadang terasa konyol. Teman-temanmu mengunggah sepatu baru, sementara kamu melipat uang lusuh ke dalam kaleng yang gambarnya sudah pudar.
+N: Tapi ada yang aneh. Setiap kali tutup kaleng itu berbunyi, kamu merasa sedikit lebih tinggi. Untuk pertama kalinya, ada bagian dari harimu yang tidak habis.
+N: Setahun kemudian, isinya lima juta empat ratus ribu rupiah. Kamu menghitungnya tiga kali.
+K: Bu... lima juta empat ratus.
+I: Itu keringatmu. Jaga baik-baik.
+N: Dan tepat di minggu itulah Dion datang.
+# Bab 3: Dua Puluh Persen Sebulan
+@dion
+N: Dion memakai kemeja rapi dan jam besar. Dia mentraktirmu kopi yang harganya seperempat upah harianmu.
+D: Robot trading, Bro. Lu tidur, dia kerja. Dua puluh persen sebulan!
+K: Kalau rugi?
+D: Belum pernah rugi. Lihat sendiri grafiknya.
+N: Grafik itu memang cantik. Garisnya naik terus, mulus, tanpa satu pun lekukan turun.
+N: Waktu itu kamu belum tahu bahwa garis yang terlalu mulus justru tanda bahaya. Uang sungguhan tidak pernah berjalan selurus itu.
+D: Teman-teman kita udah pada masuk. Lu mau ngangkat es sampai tua?
+N: Kalimat terakhir itu yang kena.
+@kaleng
+N: Kamu memasukkan dua juta. Bulan pertama, empat ratus ribu masuk ke rekeningmu. Bulan kedua, empat ratus ribu lagi.
+N: Delapan ratus ribu tanpa mengangkat satu balok es pun. Kamu mulai menghitung. Kalau dua juta menghasilkan empat ratus, bagaimana kalau lima? Bagaimana kalau sepuluh?
+I: Uang itu dari mana, Nak? Kamu paham?
+K: Dari robot, Bu. Canggih.
+I: Ibu tanya, kamu paham atau tidak?
+N: Kamu tidak menjawab. Di bulan ketiga, kamu menambah tiga juta. Hampir seluruh sisa kalengmu.
+@gelap
+N: Sembilan hari kemudian, aplikasinya tidak bisa dibuka. Grup obrolannya dikunci. Nomor admin tidak aktif.
+N: Lima juta masuk, delapan ratus ribu keluar. Empat juta dua ratus ribu hilang. Itu dua bulan penuh kamu memikul es.
+@dion
+D: Gue juga korban, Bro. Namanya juga usaha. Ada risikonya.
+N: Dia tidak menyebut bahwa dia mendapat komisi dari setiap orang yang dia ajak. Kamu baru tahu belakangan.
+@kaleng
+N: Malam itu kamu membanting kaleng biskuit ke dinding. Penyoknya masih ada sampai sekarang.
+# Bab 4: Pukul Empat Pagi
+@sendiri
+N: Dua minggu kamu tidak mengisi kaleng. Buat apa? Setahun dikumpulkan, hilang dalam sembilan hari.
+@ibu
+N: Ibumu tidak memarahimu. Dia meluruskan tutup kaleng itu dengan ulekan, lalu menaruhnya lagi di bawah dipanmu.
+K: Ibu nggak marah?
+I: Marah. Tapi marah tidak bikin uangnya pulang. Besok isi lagi.
+N: Di dalamnya sudah ada lima ribu rupiah. Uang gorengan.
+@kaleng
+N: Kamu mengisinya lagi keesokan harinya. Tapi sekarang kamu punya tiga aturan, ditulis di balik bungkus semen.
+K: Satu. Kalau tidak paham uangnya datang dari mana, jangan masuk.
+K: Dua. Kalau dijanjikan pasti untung besar, pergi.
+K: Tiga. Jangan pakai uang yang kalau hilang membuat Ibu mengetuk pintu tetangga lagi.
+@tini
+N: Lalu kamu mulai memperhatikan sesuatu yang selama ini ada di depan matamu.
+T: Aduh, es habis lagi! Masa jualan ikan harus naik motor tiga kilometer cuma buat beli es?
+K: Pak Darmo nggak jual plastikan, Bu?
+T: Juragan mana mau ngurusin receh begini.
+N: Penjual es teh, warung jus, ibu penjual ikan keliling. Mereka butuh es sedikit saja, tapi pagi sekali.
+N: Selama sebulan kamu mencatat di buku kecil. Siapa yang mencari es, jam berapa, berapa banyak. Ada dua puluh tiga orang.
+N: Itu bukan grafik cantik. Itu coretan pensil di buku lecek. Tapi kali ini kamu tahu persis uangnya datang dari mana.
+# Bab 5: Satu Freezer Bekas
+@freezer
+N: Setahun setelah ditipu, kalengmu berisi enam juta. Kamu membeli satu freezer bekas seharga dua setengah juta. Catnya menguning, pintunya harus diganjal. Sisa uangnya tidak kamu sentuh.
+@darmo
+K: Pak, saya mau jual es plastikan sendiri. Saya tidak mau main belakang.
+P: Plastikan? Ambil sana. Capek saya ngurus yang begitu.
+P: Satu saja syaratnya. Jam tiga tetap datang.
+K: Siap, Pak.
+@freezer
+N: Modal satu bungkus, termasuk air matang, plastik, dan listrik, sekitar empat ratus rupiah. Kamu jual seribu. Untung enam ratus. Sehari empat puluh bungkus.
+N: Dua puluh empat ribu rupiah. Orang di meja reuni pasti tertawa mendengarnya.
+N: Tapi dua puluh empat ribu kali tiga puluh hari adalah tujuh ratus dua puluh ribu. Dan freezer tidak pernah minta libur.
+@tini
+T: Ini esnya keras, bersih. Besok sepuluh bungkus, ya. Temanku juga mau.
+N: Pelanggan kesepuluh datang karena Bu Tini cerewet. Dalam setahun freezermu jadi tiga, dan untungnya sekitar dua juta sebulan, di luar upah dari Pak Darmo.
+@rani
+R: Kak! Sepatu baru! Boleh aku pakai sekarang?
+K: Boleh. Itu kan punyamu.
+N: Dia memakainya di dalam rumah sehari penuh karena takut kotor.
+# Bab 6: Empat Belas Jam Gelap
+@gelap
+N: Tahun keempat, kamu mulai percaya diri. Lalu listrik padam.
+N: Jam pertama, kamu santai. Jam keempat, kamu menutup freezer dengan selimut. Jam kesembilan, air mulai merembes ke lantai.
+R: Kak, lantainya banjir!
+N: Listrik baru menyala setelah empat belas jam. Besok subuh, tiga puluh satu pelanggan akan datang. Esmu sudah jadi air.
+I: Kalau bilang mati lampu, mereka pasti mengerti, Nak.
+K: Mereka mengerti, Bu. Tapi ikan mereka tetap busuk.
+N: Pukul dua pagi kamu meminjam mobil bak tetangga, pergi ke pabrik es di kota sebelah, dan membeli dengan harga yang membuatmu rugi hampir empat ratus ribu.
+N: Kalian bertiga mengemasnya sendiri sampai tangan kebas. Pukul empat, semua pelanggan mendapat es. Harganya tetap.
+@tini
+T: Matamu merah. Kamu tidak tidur?
+K: Tidur sebentar, Bu.
+N: Kamu bohong. Tapi sejak pagi itu tidak ada satu pun pelangganmu yang pindah, bahkan ketika pesaing menawarkan lebih murah.
+@kaleng
+N: Sejak malam itu kamu juga memisahkan dana darurat. Targetnya enam bulan biaya hidup dan biaya usaha. Disimpan terpisah, tidak boleh dipakai untuk menambah freezer.
+# Bab 7: Hal yang Membosankan
+@pikul
+N: Tahun kelima, usahamu menghasilkan sekitar enam juta sebulan. Kamu berhenti jadi kuli dan mulai mengantar esmu sendiri ke seluruh pasar.
+@darmo
+P: Jadi, sekarang kamu saingan saya?
+K: Saya cuma ambil yang receh, Pak.
+P: Receh, katanya. Receh itu yang dulu saya buang.
+N: Dia tertawa lama, lalu menjabat tanganmu.
+@kaleng
+N: Setiap bulan polanya sama. Hidup secukupnya, lalu tiga setengah juta disisihkan.
+N: Sebagian di tabungan darurat. Sebagian dibelikan surat berharga negara ritel dan reksa dana pasar uang, setelah kamu membaca syaratnya, mengecek izinnya, dan memahami risikonya.
+N: Tidak ada yang dua puluh persen sebulan. Imbal hasilnya beberapa persen setahun. Membosankan sekali. Dan untuk pertama kalinya kamu menyukai hal yang membosankan. Kamu bisa tidur.
+@sendiri
+N: Dion sementara itu ganti mobil dua kali. Ada malam ketika kamu melihat unggahannya, lalu memandangi motormu sendiri yang joknya ditambal lakban.
+@ibu
+K: Bu, apa saya terlalu lambat?
+I: Lambat ke mana? Memangnya kamu lomba sama siapa?
+K: Teman-teman sudah jauh, Bu.
+I: Kamu lihat mobil mereka. Kamu tidak lihat cicilannya.
+# Bab 8: Tiga Pintu
+@kontrakan
+N: Tahun keenam, ada kontrakan tiga pintu dijual di belakang pasar. Atapnya bocor, temboknya lembap. Harganya seratus delapan puluh juta.
+N: Tabunganmu seratus lima puluh juta. Kamu tidak memakai semuanya. Lima puluh juta tetap jadi dana darurat. Seratus juta jadi uang muka, delapan puluh juta kamu pinjam dari koperasi, dicicil empat tahun.
+N: Sebelum tanda tangan, kamu mengecek sertifikatnya ke kantor pertanahan. Kamu bertanya pada tetangga soal banjir. Kamu menghitung skenario terburuk.
+N: Sewanya enam ratus ribu per pintu. Cicilannya sekitar dua juta dua ratus. Artinya setiap bulan kamu masih nombok.
+N: Kalau ada yang bilang properti langsung membuatmu kaya, dia belum pernah mengganti genteng jam sebelas malam sambil kehujanan.
+N: Satu pintu pernah kosong lima bulan. Satu penyewa kabur membawa tunggakan. Kamu menutup semuanya dari uang es. Receh seribuan yang ditertawakan itu diam-diam menahan seluruh bangunan.
+N: Tiga tahun berjalan, freezermu jadi enam, dan sisa pinjaman kamu lunasi setahun lebih cepat.
+@ibu
+N: Bulan lalu petugas koperasi menyerahkan sertifikatnya. Di rumah, kamu memberikannya pada Ibu.
+K: Ini, Bu. Sudah lunas.
+N: Dia tidak membacanya. Dia hanya memegangnya lama sekali, dengan tangan yang masih berbau minyak goreng.
+I: Ayahmu harusnya lihat ini.
+# Bab 9: Pesan dari Dion
+@sendiri
+N: Dan sekarang kita kembali ke malam reuni. Acara selesai. Semua pulang.
+@dion
+N: Dion menunggumu di parkiran. Tanpa suara keras, tanpa jam besar.
+D: Aku butuh lima belas juta. Minggu depan aku balikin dua puluh.
+N: Kalimat itu kamu kenal. Sembilan tahun lalu bunyinya dua puluh persen sebulan.
+K: Buat apa?
+N: Lama dia diam.
+D: Mobil itu kredit. Jamnya sudah digadai. Aku nutup utang pakai utang... dan ngajak orang baru buat bayar orang lama.
+D: Istriku belum tahu. Aku takut pulang.
+N: Bagian dirimu yang dulu membanting kaleng ingin tertawa. Ingin bilang, namanya juga usaha, ada risikonya. Kata-kata itu sudah di ujung lidah.
+N: Tapi kamu ingat rasanya berdiri di dapur, menghitung berapa hari kerja yang hilang, merasa jadi orang paling bodoh sedunia.
+K: Aku tidak bisa pinjami lima belas juta. Itu cuma akan masuk lubang yang sama.
+D: Jadi lu juga mau ngetawain gue?
+K: Tidak. Besok jam tiga pagi aku butuh orang buat antar es. Upahnya harian.
+K: Sorenya kita tulis semua utangmu di kertas, satu per satu. Ajak istrimu. Dan berhenti mengajak orang baru, mulai malam ini.
+D: Kamu serius? Aku? Antar es?
+K: Tidak usah jawab sekarang.
+N: Dia pergi tanpa bilang apa-apa.
+# Penutup: Jam Tiga Pagi
+@freezer
+N: Pukul tiga, kamu membuka pintu belakang. Enam freezer berdengung. Ibu sudah menyalakan kompor, meski sudah berkali-kali kamu suruh istirahat.
+N: Pukul tiga lewat dua puluh, belum ada siapa-siapa. Kamu mulai mengangkat es sendirian.
+@dion
+N: Lalu terdengar suara motor. Dion berdiri di depan pintu, matanya bengkak, memakai sandal jepit.
+D: Sepatu botnya ada?
+N: Kamu menunjuk sudut ruangan.
+@kaleng
+N: Sebelum berangkat, matanya berhenti pada sebuah kaleng biskuit penyok di atas rak.
+D: Itu apa?
+N: Kamu membuka tutupnya, memasukkan selembar lima ribuan, lalu menutupnya lagi. Bunyinya masih sama.
+K: Awal mulanya.
+@pikul
+N: Orang mengira hidup berubah karena satu keputusan besar. Padahal sering kali yang mengubahnya adalah keputusan kecil yang membosankan.
+N: Yang kamu ulangi bahkan setelah kamu jatuh, bahkan ketika tidak ada yang melihat, bahkan ketika semua orang tertawa.
+N: Kalau kamu punya kaleng seperti itu, apa isinya hari ini? Tulis di kolom komentar.
+N: Cerita ini fiksi. Angka yang disebutkan hanya ilustrasi, bukan saran investasi.
