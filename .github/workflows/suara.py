@@ -12,15 +12,17 @@ SUARA = {
  'P': ('Pak Darmo', 'M4', 0.93),
 }
 def baca(path='naskah.txt'):
-    rows, scene, bab = [], 'sendiri', ''
+    rows, scene, bab, img, dekat = [], 'sendiri', '', '', False
     for s in open(path, encoding='utf-8'):
         s = s.strip()
         if not s: continue
         if s[0] == '#': bab = s[1:].strip(); continue
         if s[0] == '@': scene = s[1:]; continue
+        if s[0] == '*': img = s[1:]; continue
+        if s[0] == '^': dekat = True; continue
         who, text = s.split(':', 1)
-        rows.append(dict(id=f'{len(rows)+1:04d}', who=who, text=text.strip(), scene=scene, bab=bab))
-        bab = ''
+        rows.append(dict(id=f'{len(rows)+1:04d}', who=who, text=text.strip(), scene=scene, bab=bab, img=img, dekat=dekat))
+        bab, img, dekat = '', '', False
     return rows
 def run(*a): return subprocess.run(a, check=True, capture_output=True, text=True).stdout
 def durasi(f): return float(run('ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f))
@@ -33,11 +35,12 @@ def tts(r, out):
     _, v, speed = SUARA[r['who']]
     wav, _ = _mesin.synthesize(r['text'], voice_style=_mesin.get_voice_style(voice_name=v), lang='id', speed=speed)
     _mesin.save_audio(wav, out)
+MAKS = 178.0   # batas YouTube Shorts 3 menit
 def main():
     batas = float(os.environ.get('BATAS_DETIK') or 0)
-    jeda = float(os.environ.get('JEDA') or 0.7)
+    jeda = min(float(os.environ.get('JEDA') or 0.35), 0.35)
     os.makedirs('build/a', exist_ok=True)
-    timeline, t = [], 0.0
+    rows, perkiraan = [], 0.0
     for r in baca():
         src = next((f'suara/{r["id"]}.{e}' for e in ('wav','mp3','m4a','ogg') if os.path.exists(f'suara/{r["id"]}.{e}')), None)
         if not src:
@@ -46,12 +49,18 @@ def main():
                 run('ffmpeg','-y','-f','lavfi','-i','anullsrc=r=24000:cl=mono','-t',str(len(r['text'].split())/2.3),src)
             else:
                 tts(r, src)
-        bicara = durasi(src)
+        r['src'], r['bicara'] = src, durasi(src)
+        rows.append(r); perkiraan += r['bicara'] + jeda
+        if batas and perkiraan >= batas: break
+    # percepat sedikit kalau kepanjangan untuk Shorts
+    cepat = max(1.0, sum(r['bicara'] for r in rows) / (MAKS - len(rows)*(jeda+1/FPS)))
+    timeline, t = [], 0.0
+    for r in rows:
+        bicara = r['bicara']/cepat
         frames = math.ceil((bicara + jeda) * FPS)
-        run('ffmpeg','-y','-i',src,'-af','aresample=48000,apad','-ac','1','-t',f'{frames/FPS:.6f}',f'build/a/{r["id"]}.wav')
+        run('ffmpeg','-y','-i',r.pop('src'),'-af',f'atempo={cepat:.4f},aresample=48000,apad','-ac','1','-t',f'{frames/FPS:.6f}',f'build/a/{r["id"]}.wav')
         r.update(start=t, frames=frames, bicara=bicara, nama=SUARA[r['who']][0])
         timeline.append(r); t += frames/FPS
-        if batas and t >= batas: break
     json.dump(timeline, open('build/timeline.json','w'), ensure_ascii=False)
     open('build/list.txt','w').write(''.join(f"file 'a/{r['id']}.wav'\n" for r in timeline))
     run('ffmpeg','-y','-f','concat','-safe','0','-i','build/list.txt','-c:a','aac','-b:a','160k','build/audio.m4a')
