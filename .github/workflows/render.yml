@@ -18,8 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - run: cp .github/workflows/*.py .github/workflows/*.cpp .github/workflows/*.txt .
       - uses: actions/setup-python@v7
         with: { python-version: '3.12' }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install edge-tts
       - run: python suara.py
         env:
@@ -41,6 +43,7 @@ jobs:
         bagian: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
     steps:
       - uses: actions/checkout@v7
+      - run: cp .github/workflows/*.py .github/workflows/*.cpp .github/workflows/*.txt .
       - uses: actions/setup-python@v7
         with: { python-version: '3.12' }
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
