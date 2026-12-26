@@ -12,6 +12,7 @@ float dt(V a,V b){return a.x*b.x+a.y*b.y+a.z*b.z;}
 float len(V a){return sqrtf(dt(a,a));}
 V nz(V a){return a*(1/len(a));}
 struct P{V a,b;float ra,rb,k;int m,box;}; P p[600];int n=0;
+V fokusBicara,fokusAku;bool adaBicara;
 struct G{V c;float r;int a,b;};G g[16];int ng=0;
 void cap(V a,V b,float ra,float rb,int m,float k=.012f){p[n++]={a,b,ra,rb,k,m,0};}
 void box(V c,V h,float r,int m){p[n++]={c,h,r,0,0,m,1};}
@@ -74,6 +75,8 @@ void person(Who w,float t){
  auto R=[&](V a){return V{a.x*cs+a.z*sn+w.x,a.y,-a.x*sn+a.z*cs+w.z};};
  if(w.shirt==15)cap(h+V{0,.08f,-.12f},h+V{0,.08f,-.12f},.07f,.07f,8);
  float f=w.scale>0?w.scale:1;if(f!=1){for(int i=s0;i<n;i++){p[i].a=p[i].a*f;p[i].b=p[i].b*f;p[i].ra*=f;p[i].rb*=f;p[i].k*=f;}}
+ {float ff=w.scale>0?w.scale:1;V head=R(V{0,(1.66f+dy)*ff,.03f});
+  if(w.talk){fokusBicara=head;adaBicara=true;} if(w.cp)fokusAku=head;}
  for(int i=s0;i<n;i++){p[i].a=R(p[i].a);if(!p[i].box)p[i].b=R(p[i].b);}
  done();}
 void table(float cx,float hx){begin(V{cx,.6f,.55f},hx+.5f);
@@ -111,17 +114,23 @@ V col[]={{.30f,.29f,.30f},{.72f,.46f,.32f},{.80f,.80f,.76f},{.09f,.14f,.24f},{.5
 int main(int argc,char**argv){
  const int W=atoi(argv[1]),H=atoi(argv[2]);std::vector<unsigned char> img(W*H*3);
  int sc,spk;float k,t;
- while(scanf("%d %f %f %d",&sc,&k,&t,&spk)==4){build(sc,t,k,spk);
+ int zm,pikir;
+ while(scanf("%d %f %f %d %d %d",&sc,&k,&t,&spk,&zm,&pikir)==6){adaBicara=false;build(sc,t,k,spk);
   // sudut awal, sudut akhir, jarak, tinggi target, tinggi kamera
   float C[15][5]={{-.4f,.15f,2.8f,1.05f,1.45f},{.1f,-.1f,4.6f,.85f,1.5f},{-.1f,.1f,3.1f,1.0f,1.4f},{.2f,-.2f,3.2f,1.0f,1.4f},{-.25f,.25f,4.8f,.75f,1.8f},{.1f,-.1f,2.6f,1.2f,1.5f},{-.7f,.7f,4.1f,.90f,1.25f},
    {-.2f,.2f,3.7f,.95f,1.4f},{.25f,-.2f,3.7f,.95f,1.4f},{-.3f,.25f,6.0f,.95f,1.7f},{-.15f,.3f,2.3f,.95f,1.55f},{-.25f,.15f,3.7f,.95f,1.4f},{.2f,-.2f,3.7f,.95f,1.4f},{-.15f,.2f,3.5f,.9f,1.35f},{.3f,-.25f,4.6f,.75f,1.7f}};
-  float an=C[sc][0]+(C[sc][1]-C[sc][0])*k,D=C[sc][2];V ta={0,C[sc][3],0},ro={sinf(an)*D,C[sc][4],cosf(an)*D};
+  float an=C[sc][0]+(C[sc][1]-C[sc][0])*k,D=C[sc][2];
+  bool tegak=H>W; float unit=tegak?W*1.0f:H*1.0f;
+  float Z[15]={1,1.45f,1.08f,1.28f,1.78f,1,1,1,1,1.15f,1,1,1,1,1.78f};if(tegak)D*=Z[sc];V ta={0,C[sc][3],0},ro={sinf(an)*D,C[sc][4],cosf(an)*D};
+  if(zm){V h=(zm==1&&adaBicara)?fokusBicara:fokusAku;
+   D=(tegak?2.0f:1.7f)*(1-.08f*k);ta={h.x,h.y-.14f,h.z};ro={h.x+sinf(an*.6f)*D,h.y+.06f,h.z+cosf(an*.6f)*D};}
+  if(pikir){ta.y+=.28f;ro.y+=.28f;}
   V fw=nz(ta-ro),rt=nz(V{-fw.z,0,fw.x}),up={rt.y*fw.z-rt.z*fw.y,rt.z*fw.x-rt.x*fw.z,rt.x*fw.y-rt.y*fw.x};
   V L=nz(V{.55f,.65f,.55f});
   
   #pragma omp parallel for schedule(dynamic,4)
   for(int y=0;y<H;y++)for(int x=0;x<W;x++){
-   float u=(x-W/2.f)/H,v=(H/2.f-y)/H;V rd=nz(fw*1.65f+rt*u+up*v);
+   float u=(x-W/2.f)/unit,v=(H/2.f-y)/unit;V rd=nz(fw*1.65f+rt*u+up*v);
    float s=0;int m=0,hit=0;
    for(int i=0;i<110&&s<14;i++){float d=mapf(ro+rd*s,&m);if(d<.0015f){hit=1;break;}s+=d*.9f;}
    float g=max(0.f,1-fabsf(rd.y)*3);V sky={.10f+.75f*g*g,.14f+.32f*g*g,.30f+.05f*g};if(sc<4||sc==14)sky={.07f+.1f*g,.04f+.06f*g,.10f+.05f*g};V c=sky;
