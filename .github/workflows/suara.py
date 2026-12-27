@@ -53,7 +53,10 @@ def main():
         rows.append(r); perkiraan += r['bicara'] + jeda
         if batas and perkiraan >= batas: break
     # percepat sedikit kalau kepanjangan untuk Shorts
-    cepat = max(1.0, sum(r['bicara'] for r in rows) / (MAKS - len(rows)*(jeda+1/FPS)))
+    perlu = sum(r['bicara'] for r in rows) / max(1.0, MAKS - len(rows)*(jeda+1/FPS))
+    cepat = min(1.15, max(1.0, perlu)) if perlu > 0 else 1.0
+    if perlu > 1.15 or len(rows)*(jeda+1/FPS) >= MAKS:
+        print('::warning::Naskah terlalu panjang untuk Shorts, video akan lebih dari 3 menit. Cek naskah.txt.')
     timeline, t = [], 0.0
     for r in rows:
         bicara = r['bicara']/cepat
