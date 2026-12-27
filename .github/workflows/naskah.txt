@@ -1,71 +1,68 @@
-# Eps 2: Karyawan Pertama
-@dion
-^
-N: Jam tiga pagi. Orang yang dulu menertawakanmu, sekarang minta kerja.
-D: Gue siap. Mana esnya?
-K: Itu. Dua puluh bungkus dulu.
-@antar
-N: Baru sepuluh langkah, pundaknya sudah menyerah.
-@antar
-D: Gila. Tiap hari lu angkat beginian?
-K: Sembilan tahun.
-@tini
-T: Kok telat? Ikan saya keburu bau!
-^
-N: Hari pertama, Dion salah alamat tiga kali.
-@dion
-D: Maaf. Gue memang nggak becus.
-K: Besok catat dulu rutenya. Jangan diingat saja.
-# Catatan Utang
-@ibu
-I: Makan dulu, Dion. Utang tidak bisa dihitung kalau perut kosong.
-@catat
-N: Sore itu kalian menulis semua utangnya, satu per satu.
-*ambruk
-D: Totalnya empat puluh delapan juta.
-K: Istrimu sudah tahu?
-D: Belum. Gue takut dia pergi.
-^
-K: Dia lebih sakit kalau tahu dari penagih.
-@sendiri
-N: Malam itu Dion akhirnya jujur. Istrinya menangis, tapi tidak pergi.
-*uang
-N: Kalian sepakat: satu setengah juta dicicil setiap bulan.
-# Godaan Lama
-@hp
-N: Tiga minggu berjalan lancar. Sampai ponselnya berbunyi.
-*grafik
-D: Ada teman nawarin. Modal dua juta, seminggu jadi lima.
-K: Uangnya dari mana?
-D: Katanya sistemnya canggih.
-K: Itu bukan jawaban. Itu persis yang aku bilang dulu.
-*ambruk
-N: Dion diam lama. Lalu dia menghapus nomor itu.
-@rani
-R: Kak Dion, sandalnya beda sebelah!
-N: Untuk pertama kalinya, Dion tertawa tanpa pamer.
-# Saingan Besar
-@darmo
-P: Kamu sudah dengar? Pabrik es besar mau buka di belakang pasar.
-K: Harganya berapa, Pak?
-P: Lima ratus rupiah. Setengah hargamu.
-@pabrik
-*ambruk
-N: Modalmu saja empat ratus. Kamu tidak mungkin ikut perang harga.
-@tini
-T: Maaf ya. Kalau lebih murah, saya juga harus mikir.
-^
-K: Tidak apa-apa, Bu. Saya mengerti.
+# Eps 3: Jual Janji
 @gelap
-*freezer
-N: Dalam seminggu, sebelas pelanggan pindah. Dua freezer terpaksa dimatikan.
 ^
-K: Kalau begini terus, aku tidak bisa menggaji Dion.
-@dion
-D: Gue punya ide. Dulu gue jago jualan omong kosong.
-D: Sekarang gue mau jualan yang benar.
-K: Maksudmu?
+N: Sebelas pelanggan pergi. Dua freezer mati. Tapi Dion belum menyerah.
+@papan
+D: Dengerin. Pabrik itu murah, tapi nggak antar ke lapak.
+K: Terus?
+D: Pembeli harus antre sendiri, jam lima pagi.
+@papan
 ^
-D: Jangan jual es. Jual janji yang kita tepati.
+D: Kita antar sebelum jam empat. Telat? Esnya gratis!
+K: Gratis? Kamu yakin?
+D: Kalau janji, ya ditepati.
 @sendiri
-N: Ide apa yang ada di kepala Dion? Tunggu episode tiga.
+*uang
+N: Kamu menghitung. Harga delapan ratus, modal empat ratus. Masih untung.
+@rani
+R: Aku yang tulis daftar pelanggannya, Kak!
+# Janji Pertama
+@gerobak
+N: Besok subuhnya, gerobak tua milik Pak Darmo keluar lagi.
+K: Dorong yang kuat, Dion!
+D: Ini udah kuat! Rodanya yang malas!
+@tini
+T: Pabrik murah, tapi saya antre satu jam. Ikan saya keburu layu.
+K: Besok saya antar sebelum jam empat, Bu.
+^
+T: Kalau telat?
+K: Gratis.
+@gerobak
+N: Satu minggu, tidak pernah telat. Lalu dua minggu. Lalu sebulan.
+# Ujian
+@gelap
+^
+N: Sampai suatu pagi, Dion bangun jam empat lewat.
+D: Mati gue. Alarmnya nggak bunyi!
+@gerobak
+N: Kalian berlari, tapi sudah terlambat dua puluh menit.
+@tinidion
+D: Bu, ini salah saya. Esnya gratis, sesuai janji.
+^
+T: Kamu yang dulu suka pamer itu, kan?
+D: Iya, Bu. Sekarang saya cuma mau dipercaya.
+T: Ya sudah. Besok tambah sepuluh bungkus.
+@kaleng
+*uang
+N: Hari itu rugi. Tapi kabar tentang janji kalian menyebar ke seluruh pasar.
+# Hasilnya
+@darmo
+P: Pelanggan pabrik itu banyak yang balik ke kamu, ya?
+K: Mereka bukan cuma beli es, Pak. Mereka beli tenang.
+@papan
+*freezer
+D: Sembilan sudah kembali. Plus tujuh pelanggan baru!
+@sorak
+N: Dua freezer yang mati dinyalakan lagi.
+K: Kamu berhasil, Dion.
+D: Kita berhasil!
+@ibu
+I: Jangan lupa isi kaleng. Senang boleh, lupa jangan.
+@hp
+N: Malam itu, ponsel Dion berbunyi. Kali ini dari istrinya.
+D: Dia bilang... penagih datang ke rumah.
+^
+K: Berapa yang dia minta?
+D: Semuanya. Besok pagi.
+@sendiri
+N: Bisakah janji mereka bertahan? Tunggu episode empat.
