@@ -11,9 +11,9 @@ V operator*(V a,float s){return{a.x*s,a.y*s,a.z*s};}
 float dt(V a,V b){return a.x*b.x+a.y*b.y+a.z*b.z;}
 float len(V a){return sqrtf(dt(a,a));}
 V nz(V a){return a*(1/len(a));}
-struct P{V a,b;float ra,rb,k;int m,box;}; P p[600];int n=0;
+struct P{V a,b;float ra,rb,k;int m,box;}; P p[3000];int n=0;
 V fokusBicara,fokusAku;bool adaBicara;
-struct G{V c;float r;int a,b;};G g[16];int ng=0;
+struct G{V c;float r;int a,b;};G g[80];int ng=0;
 void cap(V a,V b,float ra,float rb,int m,float k=.012f){p[n++]={a,b,ra,rb,k,m,0};}
 void box(V c,V h,float r,int m){p[n++]={c,h,r,0,0,m,1};}
 float sd(const P&q,V x){
@@ -88,6 +88,57 @@ void freezers(){for(int j=0;j<2;j++){begin(V{j?1.25f:-1.25f,.5f,-.3f},1.3f);
   for(int i=0;i<3;i++){float x=(j?1:-1)*(.55f+i*.7f);
    box(V{x,.45f,-.3f},V{.29f,.40f,.28f},.035f,7);box(V{x,.93f,-.3f},V{.30f,.04f,.29f},.02f,14);box(V{x,.93f,.03f},V{.09f,.012f,.015f},.008f,6);}
   done();}}
+// ---------- latar tempat ----------
+void bola(float x,float y,float z,float r,int m){cap(V{x,y,z},V{x,y,z},r,r,m,0);}
+void pot(float x,float z,int bunga,float s){begin(V{x,.45f*s,z},.75f*s);
+ cap(V{x,.08f*s,z},V{x,.30f*s,z},.12f*s,.19f*s,21,0);
+ bola(x,.46f*s,z,.17f*s,19);bola(x-.12f*s,.56f*s,z,.11f*s,19);bola(x+.12f*s,.54f*s,z,.12f*s,19);
+ bola(x-.14f*s,.66f*s,z+.07f*s,.055f*s,bunga);bola(x+.05f*s,.66f*s,z+.11f*s,.055f*s,bunga);bola(x+.17f*s,.62f*s,z+.05f*s,.05f*s,bunga);done();}
+void pohon(float x,float z,float s){begin(V{x,1.7f*s,z},2.0f*s);
+ cap(V{x,0,z},V{x,1.5f*s,z},.17f*s,.10f*s,20,0);
+ bola(x,2.1f*s,z,.75f*s,19);bola(x-.55f*s,1.75f*s,z,.5f*s,19);bola(x+.55f*s,1.8f*s,z,.52f*s,19);bola(x+.1f*s,2.65f*s,z,.48f*s,19);done();}
+void jendela(float x,float y,float z){begin(V{x,y,z},.9f);
+ box(V{x,y,z},V{.48f,.55f,.04f},.01f,28);box(V{x,y,z+.035f},V{.41f,.48f,.02f},.005f,24);
+ box(V{x,y,z+.06f},V{.018f,.48f,.012f},.004f,28);box(V{x,y,z+.06f},V{.41f,.018f,.012f},.004f,28);
+ box(V{x-.56f,y,z+.05f},V{.09f,.62f,.03f},.02f,11);box(V{x+.56f,y,z+.05f},V{.09f,.62f,.03f},.02f,11);done();}
+void rumah(float x,float z){begin(V{x,1.6f,z},3.6f);
+ box(V{x,1.2f,z},V{1.9f,1.2f,.25f},.02f,17);box(V{x,2.55f,z+.1f},V{2.2f,.14f,.55f},.05f,25);box(V{x,2.82f,z},V{1.7f,.14f,.4f},.05f,25);box(V{x,3.07f,z},V{1.1f,.12f,.3f},.05f,25);
+ box(V{x,.85f,z+.27f},V{.38f,.85f,.02f},.01f,10);bola(x+.24f,.85f,z+.32f,.035f,23);box(V{x,.04f,z+.5f},V{.6f,.05f,.3f},.02f,31);done();
+ jendela(x-1.15f,1.4f,z+.27f);jendela(x+1.15f,1.4f,z+.27f);}
+void pagar(float z){begin(V{0,.4f,z},4.5f);
+ for(float x=-4;x<=4;x+=.42f)box(V{x,.36f,z},V{.045f,.36f,.025f},.02f,28);
+ box(V{0,.52f,z-.03f},V{4.1f,.04f,.02f},.01f,28);done();}
+void dalamRumah(bool warung){
+ begin(V{0,2.5f,-2.3f},8.f);box(V{0,3.f,-2.3f},V{6.f,3.f,.1f},.01f,warung?27:17);box(V{0,.5f,-2.17f},V{6.f,.5f,.03f},.01f,warung?10:28);done();
+ jendela(-1.05f,1.95f,-2.15f);
+ if(warung){
+  begin(V{.95f,2.0f,-2.15f},.9f);box(V{.95f,2.0f,-2.17f},V{.55f,.42f,.03f},.02f,10);box(V{.95f,2.0f,-2.14f},V{.49f,.36f,.01f},.005f,5);
+  for(int i=0;i<4;i++)box(V{.85f,2.22f-i*.14f,-2.11f},V{.3f-.04f*(i%2),.018f,.006f},.004f,i?28:23);done();
+  for(int i=-2;i<=2;i++){float x=i*.95f;begin(V{x,2.9f,-1.5f},.7f);cap(V{x,3.4f,-1.5f},V{x,2.9f,-1.5f},.008f,.008f,8,0);bola(x,2.78f,-1.5f,.12f,29);done();}
+ }else{
+  begin(V{.95f,2.05f,-2.15f},.8f);box(V{.8f,2.05f,-2.17f},V{.27f,.34f,.03f},.02f,10);box(V{.8f,2.05f,-2.13f},V{.21f,.28f,.01f},.005f,24);bola(.8f,2.08f,-2.13f,.085f,1);
+  bola(1.45f,2.3f,-2.17f,.19f,28);cap(V{1.45f,2.3f,-1.97f},V{1.45f,2.43f,-1.97f},.012f,.012f,8,0);cap(V{1.45f,2.3f,-1.97f},V{1.54f,2.3f,-1.97f},.012f,.012f,8,0);done();
+  begin(V{1.75f,.8f,-1.95f},1.3f);box(V{1.75f,.62f,-1.97f},V{.55f,.62f,.22f},.02f,10);box(V{1.75f,.85f,-1.74f},V{.48f,.012f,.01f},.004f,20);box(V{1.75f,.45f,-1.74f},V{.48f,.012f,.01f},.004f,20);
+  cap(V{1.55f,1.3f,-1.95f},V{1.55f,1.48f,-1.95f},.07f,.04f,24,0);bola(1.95f,1.37f,-1.95f,.11f,23);done();
+ }
+ pot(-1.65f,-1.7f,22,1.5f);pot(1.15f,-1.75f,30,1.0f);pot(-2.6f,-1.4f,23,1.2f);}
+void halaman(){rumah(-.3f,-3.6f);pohon(-2.9f,-2.4f,1.15f);pohon(2.7f,-2.8f,1.3f);pohon(4.4f,-4.5f,1.4f);pohon(-4.6f,-4.8f,1.4f);
+ pagar(-5.2f);pot(-1.55f,-1.5f,22,1.2f);pot(1.55f,-1.6f,23,1.2f);pot(-2.3f,-.9f,30,1.0f);pot(2.35f,-.8f,22,.9f);pot(.95f,-2.8f,30,1.1f);}
+void lapak(float x,float z,int atap){begin(V{x,1.1f,z},1.8f);
+ box(V{x,.45f,z},V{.75f,.45f,.3f},.02f,10);for(int s=-1;s<=1;s+=2)cap(V{x+s*.78f,0,z-.2f},V{x+s*.78f,1.95f,z-.2f},.035f,.035f,20,0);
+ for(int i=0;i<6;i++)box(V{x-.75f+i*.3f,2.02f,z},V{.15f,.07f,.55f},.02f,(i%2)?28:atap);
+ for(int i=0;i<5;i++){bola(x-.55f+i*.27f,.98f,z+.12f,.1f,(i%2)?22:23);bola(x-.42f+i*.24f,.97f,z-.12f,.09f,(i%2)?19:21);}done();}
+void pasar(){lapak(-1.55f,-2.4f,11);lapak(.45f,-2.9f,6);lapak(2.4f,-2.4f,13);pohon(-3.6f,-4.f,1.3f);pohon(1.6f,-4.8f,1.5f);pohon(4.3f,-3.8f,1.2f);
+ begin(V{0,1.4f,-6.f},7.f);box(V{0,1.2f,-6.f},V{6.f,1.2f,.2f},.02f,17);box(V{0,2.55f,-5.9f},V{6.2f,.14f,.45f},.04f,25);done();
+ pot(2.0f,-1.2f,22,.8f);}
+int lantai=0;
+void latar(int sc){
+ if(sc<=3){lantai=1;dalamRumah(true);}
+ else if(sc==7||sc==10||sc==13||sc==14){lantai=1;dalamRumah(false);}
+ else if(sc==6||sc==11||sc==12){lantai=2;pasar();}
+ else if(sc==9){lantai=0;pohon(-3.1f,-1.6f,1.2f);pohon(3.2f,-2.0f,1.35f);pagar(-3.2f);pot(-2.0f,-.6f,22,1.0f);pot(2.0f,-.5f,23,1.0f);}
+ else{lantai=0;halaman();}
+}
 void build(int sc,float t,float k,int spk){
  n=0;ng=0;
  bool kt=spk==1,dt_=spk==2;
@@ -109,8 +160,10 @@ void build(int sc,float t,float k,int spk){
  if(sc==11){other(13,spk==5,.97f);}
  if(sc==12){other(16,spk==6,1.03f);}
  if(sc==13){other(15,spk==4,.72f);}
+ latar(sc);
 }
-V col[]={{.30f,.29f,.30f},{.72f,.46f,.32f},{.80f,.80f,.76f},{.09f,.14f,.24f},{.55f,.82f,.95f},{.05f,.16f,.10f},{.06f,.28f,.65f},{.9f,.9f,.9f},{.03f,.02f,.02f},{.35f,.08f,.07f},{.36f,.17f,.07f},{.6f,.08f,.08f},{.25f,.07f,.35f},{.08f,.35f,.16f},{.45f,.55f,.62f},{.75f,.22f,.38f},{.30f,.20f,.10f}};
+V col[]={{.30f,.29f,.30f},{.72f,.46f,.32f},{.80f,.80f,.76f},{.09f,.14f,.24f},{.55f,.82f,.95f},{.05f,.16f,.10f},{.06f,.28f,.65f},{.9f,.9f,.9f},{.03f,.02f,.02f},{.35f,.08f,.07f},{.36f,.17f,.07f},{.6f,.08f,.08f},{.25f,.07f,.35f},{.08f,.35f,.16f},{.45f,.55f,.62f},{.75f,.22f,.38f},{.30f,.20f,.10f},
+ {.78f,.62f,.40f},{.13f,.36f,.07f},{.05f,.27f,.06f},{.22f,.12f,.05f},{.55f,.18f,.07f},{.85f,.04f,.08f},{.95f,.68f,.04f},{.30f,.58f,.85f},{.42f,.07f,.04f},{.40f,.23f,.10f},{.12f,.40f,.40f},{.90f,.88f,.82f},{1.f,.82f,.38f},{.92f,.28f,.52f},{.36f,.34f,.31f}};
 int main(int argc,char**argv){
  const int W=atoi(argv[1]),H=atoi(argv[2]);std::vector<unsigned char> img(W*H*3);
  int sc,spk;float k,t;
@@ -132,8 +185,10 @@ int main(int argc,char**argv){
   for(int y=0;y<H;y++)for(int x=0;x<W;x++){
    float u=(x-W/2.f)/unit,v=(H/2.f-y)/unit;V rd=nz(fw*1.65f+rt*u+up*v);
    float s=0;int m=0,hit=0;
-   for(int i=0;i<110&&s<14;i++){float d=mapf(ro+rd*s,&m);if(d<.0015f){hit=1;break;}s+=d*.9f;}
-   float g=max(0.f,1-fabsf(rd.y)*3);V sky={.10f+.75f*g*g,.14f+.32f*g*g,.30f+.05f*g};if(sc<4||sc==14)sky={.07f+.1f*g,.04f+.06f*g,.10f+.05f*g};V c=sky;
+   for(int i=0;i<150&&s<30;i++){float d=mapf(ro+rd*s,&m);if(d<.0015f){hit=1;break;}s+=d*.9f;}
+   float g=max(0.f,1-fabsf(rd.y)*2);V sky={.22f+.55f*g,.46f+.38f*g,.85f+.1f*g};
+   if(sc==14)sky={.03f,.04f,.10f}; else if(sc<4||sc==5)sky={.10f+.5f*g,.10f+.2f*g,.28f+.05f*g};V c=sky;
+   if(hit&&0){}
    if(hit){V q=ro+rd*s;const float e=.001f;
     V nr=nz(V{mapf(q+V{e,0,0},0)-mapf(q-V{e,0,0},0),mapf(q+V{0,e,0},0)-mapf(q-V{0,e,0},0),mapf(q+V{0,0,e},0)-mapf(q-V{0,0,e},0)});
     float sh=1,z=.02f;for(int i=0;i<40&&z<2.5f;i++){float d=mapf(q+nr*.003f+L*z,0);sh=min(sh,9*d/z);if(sh<.02f)break;z+=max(d,.012f);}
@@ -142,10 +197,15 @@ int main(int argc,char**argv){
     float df=max(0.f,dt(nr,L))*sh,am=(.5f+.5f*nr.y)*.45f*ao;
     float rim=powf(1-max(0.f,-dt(nr,rd)),3)*.3f;
     V a=col[m];
-    if(m==0){float tile=(((int)floorf(q.x/.5f)+(int)floorf((q.z+(sc==6?t*.9f:0))/.5f))&1)?1.f:.85f;a=a*tile;}
+    if(m==0){
+     if(lantai==1){bool garis=fmodf(q.x+20,.45f)<.015f||fmodf(q.z+20,.9f)<.015f;a=col[26]*(garis?.6f:((((int)floorf((q.x+20)/.45f))&1)?1.1f:.95f));}
+     else if(lantai==2){bool petak=(((int)floorf((q.x+20)/.6f)+(int)floorf((q.z+20+(sc==6?t*.9f:0))/.6f))&1);a=col[31]*(petak?1.08f:.9f);}
+     else{a=col[18]*(.9f+.16f*sinf(q.x*7)*sinf(q.z*9)+.06f*sinf(q.x*31+q.z*17));if(fabsf(q.x)<.75f&&q.z<1.5f&&q.z>-3.2f)a=col[31];}}
     c={a.x*(df*1.25f+am*.8f)+rim*.6f,a.y*(df*1.05f+am*.85f)+rim*.4f,a.z*(df*.85f+am*1.15f)+rim*.3f};
     if(m==4){float sp=powf(max(0.f,dt(nz(L-rd),nr)),40);c=c*.75f+sky*.35f+V{sp,sp,sp};}
-    if(m==0){float fog=1-expf(-max(0.f,s-4)*.22f);c=c*(1-fog)+sky*fog;}}
+    if(m==29)c=a*1.15f;
+    if(sc==14&&m!=29)c={c.x*.45f,c.y*.5f,c.z*.75f};
+    if(m==0){float fog=1-expf(-max(0.f,s-12)*.12f);c=c*(1-fog)+sky*fog;}}
    unsigned char*px=&img[(y*W+x)*3];px[0]=255*powf(min(c.x,1.f),1/1.9f);px[1]=255*powf(min(c.y,1.f),1/1.9f);px[2]=255*powf(min(c.z,1.f),1/1.9f);}
   fwrite(img.data(),1,img.size(),stdout);fflush(stdout);}
 }
