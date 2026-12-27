@@ -245,4 +245,3 @@ int main(int argc,char**argv){
    unsigned char*px=&img[(y*W+x)*3];px[0]=255*powf(min(c.x,1.f),1/1.9f);px[1]=255*powf(min(c.y,1.f),1/1.9f);px[2]=255*powf(min(c.z,1.f),1/1.9f);}
   fwrite(img.data(),1,img.size(),stdout);fflush(stdout);}
 }
- 
