@@ -2,7 +2,7 @@
 import json, subprocess, sys, threading
 from PIL import Image, ImageDraw, ImageFont
 FPS = 12
-SCENES = 'sendiri reuni dialog tawa freezer pesan pikul ibu dion kontrakan kaleng tini darmo rani gelap antar hp catat pabrik'.split()
+SCENES = 'sendiri reuni dialog tawa freezer pesan pikul ibu dion kontrakan kaleng tini darmo rani gelap antar hp catat pabrik gerobak papan sorak tinidion'.split()
 WHO = 'NKDIRTP'
 part, total, W = map(int, sys.argv[1:4]); H = W*16//9; S = W/360   # 9:16, angka resolusi = lebar
 tl = json.load(open('build/timeline.json', encoding='utf-8'))
