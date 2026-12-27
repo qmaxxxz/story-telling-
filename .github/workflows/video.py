@@ -2,7 +2,7 @@
 import json, subprocess, sys, threading
 from PIL import Image, ImageDraw, ImageFont
 FPS = 12
-SCENES = 'sendiri reuni dialog tawa freezer pesan pikul ibu dion kontrakan kaleng tini darmo rani gelap'.split()
+SCENES = 'sendiri reuni dialog tawa freezer pesan pikul ibu dion kontrakan kaleng tini darmo rani gelap antar hp catat pabrik'.split()
 WHO = 'NKDIRTP'
 part, total, W = map(int, sys.argv[1:4]); H = W*16//9; S = W/360   # 9:16, angka resolusi = lebar
 tl = json.load(open('build/timeline.json', encoding='utf-8'))
@@ -13,7 +13,7 @@ def font(n):
         return ImageFont.truetype(p, int(n*S))
 F, FB = font(17), font(24)
 proc = subprocess.Popen(['./render', str(W), str(H)], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
-GAMBAR = {'freezer': 4, 'kontrakan': 9}   # imajinasi berupa adegan 3D
+GAMBAR = {'freezer': 4, 'kontrakan': 9, 'pabrik': 18}   # imajinasi berupa adegan 3D
 def feed():
     for i, k in chunk:
         r = tl[i]; t = k/FPS
@@ -68,7 +68,7 @@ def imajinasi(im, r, k):
             pts = [(bw*(.1+.8*x), bh*y) for x, y in naik]
             n = max(2, int(p*len(pts))+1)
             d.line(pts[:n], fill=warna, width=int(9*S), joint='curve')
-            d.text((bw/2, bh*.9), 'HILANG!' if jenis == 'ambruk' else '+20% / bulan?', font=FB, anchor='mm', fill=warna)
+            d.text((bw/2, bh*.9), 'HILANG!' if jenis == 'ambruk' else 'Untung cepat?', font=FB, anchor='mm', fill=warna)
     pop = min(1.0, .5 + k/6)
     w, h = int(bw*pop), int(bh*pop)
     g = g.resize((w, h))
