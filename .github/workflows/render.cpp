@@ -16,7 +16,9 @@ V fokusBicara,fokusAku;bool adaBicara;
 struct G{V c;float r;int a,b;};G g[80];int ng=0;
 void cap(V a,V b,float ra,float rb,int m,float k=.012f){p[n++]={a,b,ra,rb,k,m,0};}
 void box(V c,V h,float r,int m){p[n++]={c,h,r,0,0,m,1};}
+void disc(V c,float r,float h,int m){p[n++]={c,{0,0,0},r,h,0,m,2};}
 float sd(const P&q,V x){
+ if(q.box==2){float a=sqrtf((x.x-q.a.x)*(x.x-q.a.x)+(x.z-q.a.z)*(x.z-q.a.z))-q.ra,b=fabsf(x.y-q.a.y)-q.rb;V o={max(a,0.f),max(b,0.f),0};return len(o)+min(max(a,b),0.f)-.01f;}
  if(q.box){V d={fabsf(x.x-q.a.x)-q.b.x,fabsf(x.y-q.a.y)-q.b.y,fabsf(x.z-q.a.z)-q.b.z};
   V o={max(d.x,0.f),max(d.y,0.f),max(d.z,0.f)};return len(o)+min(max(d.x,max(d.y,d.z)),0.f)-q.ra;}
  V pa=x-q.a,ba=q.b-q.a;float l=dt(ba,ba),h=l>0?min(max(dt(pa,ba)/l,0.f),1.f):0;
@@ -68,7 +70,11 @@ void person(Who w,float t){
  for(int sd_=-1;sd_<=1;sd_+=2){float s=sd_;
   V sh=V{s*.22f,1.39f,0}+u,el,wr;
   float gy=.07f*sinf(t*6),gx=.05f*sinf(t*3.7f);
-  if(w.pose==5&&s>0){el=V{.30f,1.22f,.20f}+u;wr=V{.20f,1.30f+.025f*sinf(t*7),.47f}+u;}
+  if(w.pose==7&&s>0){el=V{.29f,1.22f,.14f}+u;wr=V{.16f,1.42f,.22f}+u;V top=V{.05f,2.08f,.05f}+u;cap(wr,top,.012f,.012f,8,0);disc(top,.43f,.015f,11);disc(top+V{0,.055f,0},.31f,.025f,11);disc(top+V{0,.11f,0},.16f,.025f,11);}
+  else if(w.pose==8){el={s*.27f,.86f,.22f};wr={s*.13f,.86f+.015f*sinf(t*14+s),.46f};}
+  else if(w.pose==9&&s>0){float a=max(0.f,sinf(t*5));el=V{.33f,1.20f,.15f}+u;wr=V{.20f,.95f+.45f*a,.42f}+u;box(wr+V{0,-.03f,.03f},V{.10f,.008f,.08f},.003f,28);}
+  else if(w.pose==10){el=V{s*.28f,1.14f,.20f}+u;wr=V{s*.19f,1.12f,.46f}+u;if(s>0){box(V{0,1.12f,.55f}+u,V{.23f,.13f,.06f},.02f,8);box(V{0,1.12f,.62f}+u,V{.03f,.03f,.008f},.006f,23);}}
+  else if(w.pose==5&&s>0){el=V{.30f,1.22f,.20f}+u;wr=V{.20f,1.30f+.025f*sinf(t*7),.47f}+u;}
   else if(w.pose==6&&s>0){el=V{.20f,1.12f,.22f}+u;wr=V{.06f,1.10f+.04f*sinf(t*8),.47f}+u;}
   else if(w.pose==3){el=V{s*.36f,1.57f,.06f}+u;wr=V{s*.42f,1.82f+.05f*sinf(t*9+s),.10f}+u;}
   else if(w.pose==4){el=V{s*.27f,1.12f,.20f}+u;wr=V{s*.22f,1.03f,.45f}+u;}
@@ -147,7 +153,32 @@ void pasar(){lapak(-1.55f,-2.4f,11);lapak(.45f,-2.9f,6);lapak(2.4f,-2.4f,13);poh
  begin(V{0,1.4f,-6.f},7.f);box(V{0,1.2f,-6.f},V{6.f,1.2f,.2f},.02f,17);box(V{0,2.55f,-5.9f},V{6.2f,.14f,.45f},.04f,25);done();
  pot(2.0f,-1.2f,22,.8f);}
 int lantai=0;
+bool latarBaru(int sc){
+ if(sc==27){lantai=3;for(int s=-1;s<=1;s+=2){begin(V{s*2.5f,1.6f,-2.2f},4.2f);box(V{s*2.55f,1.6f,-2.2f},V{.2f,1.6f,3.f},.02f,s<0?27:26);box(V{s*2.35f,3.25f,-2.2f},V{.45f,.08f,3.1f},.03f,25);
+    for(int i=0;i<3;i++)box(V{s*2.33f,1.5f,-.6f-i*1.6f},V{.03f,.38f,.35f},.01f,24);done();}
+   begin(V{0,1.4f,-5.6f},3.6f);box(V{0,1.3f,-5.6f},V{2.4f,1.3f,.2f},.02f,31);box(V{.6f,.85f,-5.37f},V{.4f,.85f,.02f},.01f,10);done();
+   pot(-1.95f,-1.3f,23,.9f);pot(1.95f,-2.4f,22,.9f);return true;}
+ if(sc==28){lantai=1;begin(V{0,2.5f,-2.3f},8.f);box(V{0,3.f,-2.3f},V{6.f,3.f,.1f},.01f,15);box(V{0,.5f,-2.17f},V{6.f,.5f,.03f},.01f,28);done();
+   jendela(-1.3f,1.95f,-2.15f);
+   begin(V{.9f,2.0f,-2.05f},1.3f);for(int j=0;j<3;j++){box(V{.9f,1.55f+j*.4f,-2.08f},V{.8f,.02f,.14f},.008f,10);for(int i=0;i<4;i++){float x=.3f+i*.4f;int m[]={11,13,23,6,12};cap(V{x,1.66f+j*.4f,-2.08f},V{x+.2f,1.66f+j*.4f,-2.08f},.09f,.09f,m[(i+j)%5],0);}}done();
+   begin(V{-.55f,.9f,1.0f},.9f);box(V{-.55f,.72f,.98f},V{.48f,.025f,.22f},.01f,10);for(int s=-1;s<=1;s+=2)cap(V{-.55f+s*.42f,.72f,.98f},V{-.55f+s*.42f,0,.98f},.025f,.025f,8,0);
+   box(V{-.55f,.77f,1.02f},V{.24f,.03f,.09f},.015f,8);box(V{-.73f,.90f,1.02f},V{.045f,.12f,.06f},.02f,8);box(V{-.57f,1.0f,1.02f},V{.20f,.04f,.05f},.025f,8);cap(V{-.40f,.98f,1.02f},V{-.40f,.83f,1.02f},.022f,.008f,14,0);box(V{-.35f,.755f,1.1f},V{.2f,.008f,.14f},.004f,30);done();
+   pot(1.7f,-1.6f,30,1.2f);return true;}
+ if(sc==29){lantai=4;begin(V{0,2.5f,-2.6f},8.f);box(V{0,3.f,-2.6f},V{6.f,3.f,.1f},.01f,28);box(V{0,.55f,-2.47f},V{6.f,.55f,.03f},.01f,13);done();
+   begin(V{0,2.35f,-2.45f},1.2f);box(V{0,2.5f,-2.46f},V{.55f,.17f,.02f},.005f,11);box(V{0,2.16f,-2.46f},V{.55f,.17f,.02f},.005f,7);box(V{0,1.72f,-2.45f},V{.8f,.13f,.02f},.01f,10);
+   for(int i=0;i<6;i++)box(V{-.55f+i*.22f,1.72f,-2.42f},V{.075f,.05f,.006f},.003f,23);done();
+   for(int s=-1;s<=1;s+=2){begin(V{s*2.1f,1.6f,-2.35f},1.2f);box(V{s*2.1f,1.9f,-2.45f},V{.45f,.6f,.04f},.01f,24);box(V{s*2.1f,1.9f,-2.40f},V{.02f,.6f,.01f},.004f,10);done();pot(s*1.9f,-1.8f,s<0?22:23,1.2f);}return true;}
+ if(sc==30){lantai=5;for(int s=-1;s<=1;s+=2){begin(V{s*1.35f,.6f,-3.f},5.5f);for(int i=0;i<8;i++)cap(V{s*1.35f,0,1.f-i*1.1f},V{s*1.35f,.85f,1.f-i*1.1f},.05f,.045f,26,0);
+    cap(V{s*1.35f,.85f,1.3f},V{s*1.35f,.85f,-7.f},.045f,.045f,10,0);cap(V{s*1.35f,.48f,1.3f},V{s*1.35f,.48f,-7.f},.03f,.03f,10,0);done();}
+   begin(V{-1.5f,2.f,-16.f},6.f);bola(-3.5f,-2.2f,-16.f,4.6f,19);done();begin(V{3.f,1.5f,-17.f},6.f);bola(3.6f,-2.6f,-17.f,4.8f,13);done();
+   begin(V{.9f,3.3f,-14.f},1.f);bola(.9f,3.3f,-14.f,.75f,29);done();pohon(-3.3f,-5.f,1.2f);pohon(3.4f,-6.f,1.3f);return true;}
+ if(sc==31){lantai=6;begin(V{0,2.5f,-4.f},9.f);box(V{0,3.f,-4.f},V{7.f,3.f,.15f},.02f,14);box(V{0,3.6f,-3.8f},V{7.f,.12f,.05f},.02f,23);done();
+   for(int s=-1;s<=1;s+=2){begin(V{s*1.9f,.8f,-2.3f},1.8f);for(int j=0;j<4;j++)for(int i=0;i<3-j/2;i++)box(V{s*(1.45f+i*.55f+(j%2)*.12f),.2f+j*.38f,-2.3f},V{.25f,.17f,.3f},.03f,4);done();
+    begin(V{s*1.2f,2.6f,-3.6f},3.f);cap(V{s*.55f,0,-3.7f},V{s*.55f,3.f,-3.7f},.11f,.11f,28,0);cap(V{s*.55f,3.f,-3.7f},V{s*3.5f,3.f,-3.7f},.11f,.11f,28,0);cap(V{s*.55f,1.5f,-3.7f},V{s*.55f,1.56f,-3.7f},.17f,.17f,11,0);done();}
+   for(int i=-1;i<=1;i++){begin(V{i*1.3f,3.2f,-1.8f},.8f);cap(V{i*1.3f,3.9f,-1.8f},V{i*1.3f,3.25f,-1.8f},.012f,.012f,8,0);disc(V{i*1.3f,3.22f,-1.8f},.22f,.05f,8);bola(i*1.3f,3.12f,-1.8f,.09f,29);done();}return true;}
+ return false;}
 void latar(int sc){
+ if(latarBaru(sc))return;
  if(sc<=3){lantai=1;dalamRumah(true);}
  else if(sc==7||sc==10||sc==13||sc==14){lantai=1;dalamRumah(false);}
  else if(sc==6||sc==11||sc==12||sc==15){lantai=2;pasar();}
@@ -199,63 +230,4 @@ void build(int sc,float t,float k,int spk){
  if(sc==21){float j=fabsf(sinf(t*5.5f))*.14f;int s0=n;person({-.55f,0,.2f,12,false,false,false,false,dt_,false,true,1,3},t);
   for(int i=s0;i<n;i++){p[i].a.y+=j;p[i].b.y+=p[i].box?0:j;}g[ng-1].c.y+=j;s0=n;
   person({.55f,0,-.2f,2,true,false,false,false,kt,false,true,1,3},t+.3f);
-  for(int i=s0;i<n;i++){p[i].a.y+=j;p[i].b.y+=p[i].box?0:j;}g[ng-1].c.y+=j;}
- if(sc==22){me.shirt=12;me.cp=false;me.talk=dt_;other(13,spk==5,.97f);}
- bool gt=spk==7,st=spk==8;
- if(sc==23){person({-.9f,-.1f,.45f,8,false,false,false,false,gt,false,false,1.05f,gt?5:0},t);person({.15f,.1f,-.15f,12,false,false,false,false,dt_,true,false,1,0},t);person({1.0f,-.1f,-.45f,2,true,false,false,false,kt,false,false,1,0},t);}
- if(sc==24){person({-.55f,0,.45f,27,false,false,false,false,st,true,false,.96f,0},t);person({.55f,0,-.45f,12,false,false,false,false,dt_,true,false,1,0},t);}
- if(sc==25){person({-.85f,0,.2f,8,false,true,false,false,gt,false,false,1.03f,0},t);person({0,0,0,12,false,true,false,false,dt_,true,false,1,2},t);person({.85f,0,-.2f,2,true,true,false,false,kt,false,false,1,0},t);table(0,1.4f);
-  begin(V{-.3f,.8f,.55f},1.f);for(int i=-1;i<=1;i++)box(V{i*.5f,.783f,.55f},V{.13f,.006f,.11f},.002f,28);done();}
- if(sc==26){person({-.47f,0,1.5708f,8,false,false,false,false,gt,false,false,1.02f,6},t);person({.47f,0,-1.5708f,12,false,false,false,false,dt_,false,false,1,6},t);person({.2f,-.9f,0,2,true,false,false,false,kt,false,false,1,0},t);}
- latar(sc);
-}
-V col[]={{.30f,.29f,.30f},{.72f,.46f,.32f},{.80f,.80f,.76f},{.09f,.14f,.24f},{.55f,.82f,.95f},{.05f,.16f,.10f},{.06f,.28f,.65f},{.9f,.9f,.9f},{.03f,.02f,.02f},{.35f,.08f,.07f},{.36f,.17f,.07f},{.6f,.08f,.08f},{.25f,.07f,.35f},{.08f,.35f,.16f},{.45f,.55f,.62f},{.75f,.22f,.38f},{.30f,.20f,.10f},
- {.78f,.62f,.40f},{.13f,.36f,.07f},{.05f,.27f,.06f},{.22f,.12f,.05f},{.55f,.18f,.07f},{.85f,.04f,.08f},{.95f,.68f,.04f},{.30f,.58f,.85f},{.42f,.07f,.04f},{.40f,.23f,.10f},{.12f,.40f,.40f},{.90f,.88f,.82f},{1.f,.82f,.38f},{.92f,.28f,.52f},{.36f,.34f,.31f}};
-int main(int argc,char**argv){
- const int W=atoi(argv[1]),H=atoi(argv[2]);std::vector<unsigned char> img(W*H*3);
- int sc,spk;float k,t;
- int zm,pikir;
- while(scanf("%d %f %f %d %d %d",&sc,&k,&t,&spk,&zm,&pikir)==6){adaBicara=false;build(sc,t,k,spk);
-  // sudut awal, sudut akhir, jarak, tinggi target, tinggi kamera
-  float C[27][5]={{-.4f,.15f,2.8f,1.05f,1.45f},{.1f,-.1f,4.6f,.85f,1.5f},{-.1f,.1f,3.1f,1.0f,1.4f},{.2f,-.2f,3.2f,1.0f,1.4f},{-.25f,.25f,4.8f,.75f,1.8f},{.1f,-.1f,2.6f,1.2f,1.5f},{-.7f,.7f,4.1f,.90f,1.25f},
-   {-.2f,.2f,3.7f,.95f,1.4f},{.25f,-.2f,3.7f,.95f,1.4f},{-.3f,.25f,6.0f,.95f,1.7f},{-.15f,.3f,2.3f,.95f,1.55f},{-.25f,.15f,3.7f,.95f,1.4f},{.2f,-.2f,3.7f,.95f,1.4f},{-.15f,.2f,3.5f,.9f,1.35f},{.3f,-.25f,4.6f,.75f,1.7f},{-.45f,.35f,3.9f,.95f,1.35f},{.25f,-.2f,3.4f,1.05f,1.45f},{-.2f,.2f,3.2f,.95f,1.6f},{.2f,-.15f,5.2f,1.2f,1.5f},{-.45f,.35f,4.0f,.9f,1.45f},{.15f,-.2f,3.9f,1.1f,1.45f},{-.2f,.25f,3.8f,1.15f,1.4f},{-.25f,.15f,3.7f,.95f,1.4f},{-.25f,.15f,4.2f,.95f,1.4f},{-.2f,.2f,3.7f,.95f,1.4f},{-.15f,.15f,3.6f,1.0f,1.6f},{-.2f,.2f,3.6f,.95f,1.4f}};
-  float an=C[sc][0]+(C[sc][1]-C[sc][0])*k,D=C[sc][2];
-  bool tegak=H>W; float unit=tegak?W*1.0f:H*1.0f;
-  float Z[27]={1,1.45f,1.08f,1.28f,1.78f,1,1,1,1,1.15f,1,1,1,1,1.78f,1,1,1.08f,1.15f,1.05f,1.05f,1,1,1.1f,1,1.15f,1};if(tegak)D*=Z[sc];V ta={0,C[sc][3],0},ro={sinf(an)*D,C[sc][4],cosf(an)*D};
-  // di jeda antar kalimat, kamera tetap di pembicara terakhir
-  static V akhir;static int scAkhir=-1;
-  if(zm==1&&adaBicara){akhir=fokusBicara;scAkhir=sc;}
-  if(zm){V h=(zm==1)?(adaBicara?fokusBicara:(scAkhir==sc?akhir:fokusAku)):fokusAku;
-   D=(tegak?2.0f:1.7f)*(1-.08f*k);ta={h.x,h.y-.14f,h.z};ro={h.x+sinf(an*.6f)*D,h.y+.06f,h.z+cosf(an*.6f)*D};}
-  if(pikir){ta.y+=.28f;ro.y+=.28f;}
-  V fw=nz(ta-ro),rt=nz(V{-fw.z,0,fw.x}),up={rt.y*fw.z-rt.z*fw.y,rt.z*fw.x-rt.x*fw.z,rt.x*fw.y-rt.y*fw.x};
-  V L=nz(V{.55f,.65f,.55f});
-  
-  #pragma omp parallel for schedule(dynamic,4)
-  for(int y=0;y<H;y++)for(int x=0;x<W;x++){
-   float u=(x-W/2.f)/unit,v=(H/2.f-y)/unit;V rd=nz(fw*1.65f+rt*u+up*v);
-   float s=0;int m=0,hit=0;
-   for(int i=0;i<150&&s<30;i++){float d=mapf(ro+rd*s,&m);if(d<.0015f){hit=1;break;}s+=d*.9f;}
-   float g=max(0.f,1-fabsf(rd.y)*2);V sky={.22f+.55f*g,.46f+.38f*g,.85f+.1f*g};
-   if(sc==14)sky={.03f,.04f,.10f}; else if(sc<4||sc==5)sky={.10f+.5f*g,.10f+.2f*g,.28f+.05f*g};V c=sky;
-   if(hit&&0){}
-   if(hit){V q=ro+rd*s;const float e=.001f;
-    V nr=nz(V{mapf(q+V{e,0,0},0)-mapf(q-V{e,0,0},0),mapf(q+V{0,e,0},0)-mapf(q-V{0,e,0},0),mapf(q+V{0,0,e},0)-mapf(q-V{0,0,e},0)});
-    float sh=1,z=.02f;for(int i=0;i<40&&z<2.5f;i++){float d=mapf(q+nr*.003f+L*z,0);sh=min(sh,9*d/z);if(sh<.02f)break;z+=max(d,.012f);}
-    sh=max(sh,0.f);
-    float ao=min(1.f,.35f+.65f*mapf(q+nr*.06f,0)/.06f);
-    float df=max(0.f,dt(nr,L))*sh,am=(.5f+.5f*nr.y)*.45f*ao;
-    float rim=powf(1-max(0.f,-dt(nr,rd)),3)*.3f;
-    V a=col[m];
-    if(m==0){
-     if(lantai==1){bool garis=fmodf(q.x+20,.45f)<.015f||fmodf(q.z+20,.9f)<.015f;a=col[26]*(garis?.6f:((((int)floorf((q.x+20)/.45f))&1)?1.1f:.95f));}
-     else if(lantai==2){bool petak=(((int)floorf((q.x+20)/.6f)+(int)floorf((q.z+20+((sc==6||sc==15||sc==19)?t*.9f:0))/.6f))&1);a=col[31]*(petak?1.08f:.9f);}
-     else{a=col[18]*(.9f+.16f*sinf(q.x*7)*sinf(q.z*9)+.06f*sinf(q.x*31+q.z*17));if(fabsf(q.x)<.75f&&q.z<1.5f&&q.z>-3.2f)a=col[31];}}
-    c={a.x*(df*1.25f+am*.8f)+rim*.6f,a.y*(df*1.05f+am*.85f)+rim*.4f,a.z*(df*.85f+am*1.15f)+rim*.3f};
-    if(m==4){float sp=powf(max(0.f,dt(nz(L-rd),nr)),40);c=c*.75f+sky*.35f+V{sp,sp,sp};}
-    if(m==29)c=a*1.15f;
-    if(sc==14&&m!=29)c={c.x*.45f,c.y*.5f,c.z*.75f};
-    if(m==0){float fog=1-expf(-max(0.f,s-12)*.12f);c=c*(1-fog)+sky*fog;}}
-   unsigned char*px=&img[(y*W+x)*3];px[0]=255*powf(min(c.x,1.f),1/1.9f);px[1]=255*powf(min(c.y,1.f),1/1.9f);px[2]=255*powf(min(c.z,1.f),1/1.9f);}
-  fwrite(img.data(),1,img.size(),stdout);fflush(stdout);}
-}
+  for(int i=s0;i<n;i++){p[i].a.y+=j;p[
