@@ -1,9 +1,9 @@
 """Render satu bagian video: python video.py BAGIAN JUMLAH_BAGIAN TINGGI"""
-import json, subprocess, sys, threading
+import json, random, subprocess, sys, threading
 from PIL import Image, ImageDraw, ImageFont
 FPS = 12
-SCENES = 'sendiri reuni dialog tawa freezer pesan pikul ibu dion kontrakan kaleng tini darmo rani gelap antar hp catat pabrik gerobak papan sorak tinidion tagih sari sepakat salam'.split()
-WHO = 'NKDIRTPGS'
+SCENES = 'sendiri reuni dialog tawa freezer pesan pikul ibu dion kontrakan kaleng tini darmo rani gelap antar hp catat pabrik gerobak papan sorak tinidion tagih sari sepakat salam gang jahit balai jembatan dalampabrik'.split()
+WHO = 'NKDIRTPGSHO'
 part, total, W = map(int, sys.argv[1:4]); H = W*16//9; S = W/360   # 9:16, angka resolusi = lebar
 tl = json.load(open('build/timeline.json', encoding='utf-8'))
 frames = [(i, k) for i, r in enumerate(tl) for k in range(r['frames'])]
@@ -86,6 +86,11 @@ for i, k in chunk:
     im = Image.frombytes('RGB', (W, H), raw); r = tl[i]
     if r.get('img'): imajinasi(im, r, k)
     d = ImageDraw.Draw(im)
+    if r['scene'] == 'gang':   # hujan
+        acak = random.Random(k*7919 + i)
+        for _ in range(150):
+            x = acak.random()*W; y = acak.random()*H
+            d.line([x, y, x-5*S, y+acak.uniform(16, 30)*S], fill=(190,210,235), width=max(1, int(S)))
     caption(d, r, k)
     if r['bab'] and k < 3*FPS and not r.get('img'):
         d.text((W/2, H*.11), r['bab'], font=fit(d, r['bab'], 26, W*.9), anchor='mm', fill=(255,205,50), stroke_width=int(3*S), stroke_fill='black')
