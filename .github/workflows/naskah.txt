@@ -1,88 +1,71 @@
-# Cuma Jualan Es?
-@sendiri
-^
-N: Malam itu kamu duduk di kursi paling ujung.
-@reuni
-N: Reuni SMK. Semua datang membawa cerita sukses.
-D: Gue baru dapat proyek gede, Bro!
-N: Dion, teman sebangkumu dulu, suaranya paling keras di meja itu.
-@dialog
-D: Kamu sekarang di mana?
-K: Masih di pasar. Jualan es.
-@tawa
-D: Es? Dari dulu masih ngangkat es?
-N: Semua tertawa. Kamu cuma tersenyum, lalu menyembunyikan tanganmu yang pecah-pecah.
-@sendiri
-*freezer
-N: Kamu diam. Padahal di rumah ada enam freezer.
-*kontrakan
-N: Dan tiga pintu kontrakan yang baru lunas.
-# 9 Tahun Lalu
-@pikul
-N: Dulu upahmu cuma tujuh puluh ribu sehari.
-N: Dari jam tiga subuh sampai siang, balok es dipikul di pundakmu sampai mati rasa.
-@ibu
-I: Isi kaleng ini, Nak. Berapa saja.
-*uang
-K: Uang segini mau jadi apa, Bu?
-I: Jadi pegangan, waktu kita tidak punya apa-apa.
-@kaleng
-^
-N: Setahun kemudian, isinya lima juta lebih.
-N: Untuk pertama kalinya, ada bagian dari keringatmu yang tidak habis.
-# Godaan
+# Eps 2: Karyawan Pertama
 @dion
-D: Robot trading, Bro. Dua puluh persen sebulan!
-*grafik
-K: Berarti lima juta bisa jadi sepuluh?
-D: Lu tidur, duitnya kerja!
-@kaleng
-*uang
-N: Kamu memasukkan dua juta. Dapat untung dua kali, lalu kamu tambah tiga juta lagi.
-@gelap
-*ambruk
-N: Tiga bulan kemudian, aplikasinya hilang. Uangmu juga.
 ^
-K: Bodoh sekali aku.
-@ibu
-I: Marah tidak bikin uang pulang. Besok isi lagi.
-@kaleng
-^
-K: Satu aturan baru. Kalau tidak paham uangnya dari mana, jangan masuk.
-# Mulai Lagi
+N: Jam tiga pagi. Orang yang dulu menertawakanmu, sekarang minta kerja.
+D: Gue siap. Mana esnya?
+K: Itu. Dua puluh bungkus dulu.
+@antar
+N: Baru sepuluh langkah, pundaknya sudah menyerah.
+@antar
+D: Gila. Tiap hari lu angkat beginian?
+K: Sembilan tahun.
 @tini
-T: Aduh, cari es batu jauh sekali!
-N: Ternyata banyak pedagang kecil butuh es, tapi juragan besar tidak mau melayani.
-*freezer
-K: Kalau saya antar tiap subuh, Ibu mau?
-T: Mau! Teman-teman saya juga.
-@freezer
-N: Satu freezer bekas. Untung enam ratus rupiah per bungkus.
-N: Lalu jadi tiga freezer. Lalu enam.
+T: Kok telat? Ikan saya keburu bau!
 ^
-N: Pernah mati lampu semalaman. Kamu rela rugi, asal pelanggan tetap dapat es.
-@kontrakan
+N: Hari pertama, Dion salah alamat tiga kali.
+@dion
+D: Maaf. Gue memang nggak becus.
+K: Besok catat dulu rutenya. Jangan diingat saja.
+# Catatan Utang
+@ibu
+I: Makan dulu, Dion. Utang tidak bisa dihitung kalau perut kosong.
+@catat
+N: Sore itu kalian menulis semua utangnya, satu per satu.
+*ambruk
+D: Totalnya empat puluh delapan juta.
+K: Istrimu sudah tahu?
+D: Belum. Gue takut dia pergi.
+^
+K: Dia lebih sakit kalau tahu dari penagih.
+@sendiri
+N: Malam itu Dion akhirnya jujur. Istrinya menangis, tapi tidak pergi.
 *uang
-N: Uang receh itu kamu kumpulkan, sampai cukup untuk uang muka.
-N: Sisanya dicicil. Satu pintu pernah kosong berbulan-bulan, tapi es menutup semuanya.
-# Malam Ini
-@dion
-D: Aku butuh lima belas juta. Tolong.
+N: Kalian sepakat: satu setengah juta dicicil setiap bulan.
+# Godaan Lama
+@hp
+N: Tiga minggu berjalan lancar. Sampai ponselnya berbunyi.
 *grafik
-N: Ternyata Dion menutup utang dengan utang.
-D: Istriku belum tahu. Aku takut pulang.
-N: Kamu ingin tertawa. Tapi kamu ingat rasanya jadi orang paling bodoh sedunia.
-K: Aku tidak bisa pinjami. Itu masuk lubang yang sama.
+D: Ada teman nawarin. Modal dua juta, seminggu jadi lima.
+K: Uangnya dari mana?
+D: Katanya sistemnya canggih.
+K: Itu bukan jawaban. Itu persis yang aku bilang dulu.
+*ambruk
+N: Dion diam lama. Lalu dia menghapus nomor itu.
+@rani
+R: Kak Dion, sandalnya beda sebelah!
+N: Untuk pertama kalinya, Dion tertawa tanpa pamer.
+# Saingan Besar
+@darmo
+P: Kamu sudah dengar? Pabrik es besar mau buka di belakang pasar.
+K: Harganya berapa, Pak?
+P: Lima ratus rupiah. Setengah hargamu.
+@pabrik
+*ambruk
+N: Modalmu saja empat ratus. Kamu tidak mungkin ikut perang harga.
+@tini
+T: Maaf ya. Kalau lebih murah, saya juga harus mikir.
 ^
-D: Terus aku harus bagaimana?
-K: Besok jam tiga pagi, antar es. Upahnya harian.
-@freezer
-N: Pukul tiga lewat, terdengar suara motor.
-N: Dion berdiri di depan pintu, matanya bengkak, memakai sandal jepit.
+K: Tidak apa-apa, Bu. Saya mengerti.
+@gelap
+*freezer
+N: Dalam seminggu, sebelas pelanggan pindah. Dua freezer terpaksa dimatikan.
+^
+K: Kalau begini terus, aku tidak bisa menggaji Dion.
 @dion
-D: Sepatu botnya ada?
-@kaleng
+D: Gue punya ide. Dulu gue jago jualan omong kosong.
+D: Sekarang gue mau jualan yang benar.
+K: Maksudmu?
 ^
-K: Semua mulai dari kaleng ini.
-N: Bukan dari satu keputusan besar, tapi dari kebiasaan kecil yang diulang setiap hari.
-N: Kalau kamu punya kaleng seperti itu, apa isinya hari ini?
+D: Jangan jual es. Jual janji yang kita tepati.
+@sendiri
+N: Ide apa yang ada di kepala Dion? Tunggu episode tiga.
