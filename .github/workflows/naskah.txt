@@ -1,71 +1,46 @@
-# Eps 2: Karyawan Pertama
-@dion
+# Eps 4: Hujan dan Angka
+@gang
+N: Subuh itu hujan deras. Di gang sempit, gerobak es kalian dicegat.
+G: Dion! Empat puluh lima juta. Hari ini.
+D: Pak, saya belum punya sebanyak itu.
+G: Kalau begitu, gerobaknya saya bawa.
 ^
-N: Jam tiga pagi. Orang yang dulu menertawakanmu, sekarang minta kerja.
-D: Gue siap. Mana esnya?
-K: Itu. Dua puluh bungkus dulu.
-@antar
-N: Baru sepuluh langkah, pundaknya sudah menyerah.
-@antar
-D: Gila. Tiap hari lu angkat beginian?
-K: Sembilan tahun.
-@tini
-T: Kok telat? Ikan saya keburu bau!
-^
-N: Hari pertama, Dion salah alamat tiga kali.
-@dion
-D: Maaf. Gue memang nggak becus.
-K: Besok catat dulu rutenya. Jangan diingat saja.
-# Catatan Utang
-@ibu
-I: Makan dulu, Dion. Utang tidak bisa dihitung kalau perut kosong.
-@catat
-N: Sore itu kalian menulis semua utangnya, satu per satu.
-*ambruk
-D: Totalnya empat puluh delapan juta.
-K: Istrimu sudah tahu?
-D: Belum. Gue takut dia pergi.
-^
-K: Dia lebih sakit kalau tahu dari penagih.
-@sendiri
-N: Malam itu Dion akhirnya jujur. Istrinya menangis, tapi tidak pergi.
+N: Kaki Dion mundur. Dia mencari jalan untuk kabur.
+K: Jangan lari. Hadapi. Saya temani.
+K: Siang ini kita hitung sama-sama di balai warga, Pak.
+# Rumah Jahit
+@jahit
+S: Pagi-pagi basah kuyup. Ada apa?
+D: Sari, aku punya utang. Besar.
+S: Sejak kapan kamu bohong sama aku?
+D: Sejak aku lebih takut kelihatan gagal.
 *uang
-N: Kalian sepakat: satu setengah juta dicicil setiap bulan.
-# Godaan Lama
-@hp
-N: Tiga minggu berjalan lancar. Sampai ponselnya berbunyi.
-*grafik
-D: Ada teman nawarin. Modal dua juta, seminggu jadi lima.
-K: Uangnya dari mana?
-D: Katanya sistemnya canggih.
-K: Itu bukan jawaban. Itu persis yang aku bilang dulu.
-*ambruk
-N: Dion diam lama. Lalu dia menghapus nomor itu.
-@rani
-R: Kak Dion, sandalnya beda sebelah!
-N: Untuk pertama kalinya, Dion tertawa tanpa pamer.
-# Saingan Besar
-@darmo
-P: Kamu sudah dengar? Pabrik es besar mau buka di belakang pasar.
-K: Harganya berapa, Pak?
-P: Lima ratus rupiah. Setengah hargamu.
-@pabrik
-*ambruk
-N: Modalmu saja empat ratus. Kamu tidak mungkin ikut perang harga.
-@tini
-T: Maaf ya. Kalau lebih murah, saya juga harus mikir.
+S: Mesin ini sudah sepuluh tahun. Masih bisa cari uang.
 ^
-K: Tidak apa-apa, Bu. Saya mengerti.
-@gelap
-*freezer
-N: Dalam seminggu, sebelas pelanggan pindah. Dua freezer terpaksa dimatikan.
+S: Aku marah. Tapi kita bayar berdua.
+# Balai Warga
+@balai
+H: Silakan. Semua berkas taruh di meja.
+G: Ini tagihannya. Empat puluh lima juta.
+K: Denda bulan Maret dihitung dua kali, Pak.
+H: Coba saya lihat. Benar. Ini dobel.
+G: Baik. Jadi empat puluh juta.
+H: Dan tidak ada lagi yang menyita barang sembarangan.
+D: Saya sanggup satu juta delapan ratus sebulan.
+N: Butuh hampir dua tahun. Tapi angkanya sekarang jelas.
+# Jembatan Sawah
+@jembatan
+N: Sore itu hujan berhenti. Kalian berjalan melewati jembatan tepi sawah.
+D: Kenapa kamu masih mau bantu aku?
+K: Dulu aku juga pernah merasa jadi orang paling bodoh.
+D: Aku nggak akan lari lagi.
+K: Buktikan jam tiga pagi.
+# Tawaran
+@dalampabrik
+N: Malamnya, pemilik pabrik es mengundangmu.
+O: Pelangganmu setia. Saya mau beli usahamu.
 ^
-K: Kalau begini terus, aku tidak bisa menggaji Dion.
-@dion
-D: Gue punya ide. Dulu gue jago jualan omong kosong.
-D: Sekarang gue mau jualan yang benar.
-K: Maksudmu?
-^
-D: Jangan jual es. Jual janji yang kita tepati.
-@sendiri
-N: Ide apa yang ada di kepala Dion? Tunggu episode tiga.
+O: Seratus juta. Tunai. Malam ini juga.
+K: Kalau saya jual, Dion kerja di mana?
+O: Itu bukan urusan saya.
+N: Jual, atau bertahan? Tunggu episode lima.
