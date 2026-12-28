@@ -10,6 +10,8 @@ SUARA = {
  'R': ('Rani',      'F2', 1.08),
  'T': ('Bu Tini',   'F3', 1.08),
  'P': ('Pak Darmo', 'M4', 0.93),
+ 'G': ('Penagih',   'M5', 0.95),
+ 'S': ('Sari',      'F4', 1.00),
 }
 def baca(path='naskah.txt'):
     rows, scene, bab, img, dekat = [], 'sendiri', '', '', False
