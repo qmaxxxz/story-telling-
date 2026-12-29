@@ -1,3 +1,58 @@
+# Eps 5: Seratus Juta
+@kantor
+N: Kantor itu dingin. Di atas meja, koper berisi seratus juta rupiah.
+O: Tanda tangan sekarang, uang ini milikmu.
+K: Boleh saya baca dulu kontraknya, Pak?
+O: Untuk apa? Angkanya sudah jelas.
+^
+N: Di halaman tiga ada dua baris kecil. Semua karyawan diberhentikan. Dan kamu dilarang jual es selama lima tahun.
+K: Saya minta waktu satu hari.
+O: Satu hari. Lewat dari itu, tawarannya hilang.
+N: Koper ditutup. Bunyinya lebih keras daripada kaleng biskuitmu.
+# Di Rumah
+@ibu
+I: Seratus juta itu besar, Nak.
+K: Iya, Bu. Lebih besar dari yang pernah saya pegang.
+*uang
+I: Hitung juga yang hilang. Bukan cuma yang datang.
+I: Dulu kita tidak punya apa-apa. Sekarang kita punya nama baik.
+K: Nama baik tidak bisa dipakai membayar, Bu.
+I: Justru nama baik yang membuat orang mau membayar.
+@jembatan
+D: Jual saja. Jangan pikirkan gue.
+K: Kamu masih punya cicilan.
+D: Justru itu. Gue nggak mau jadi beban lagi.
+^
+K: Kamu bukan beban. Kamu rekan.
+D: Rekan? Utang gue aja belum lunas.
+K: Rekan itu soal datang tepat waktu, bukan soal saldo.
+@sendiri
+N: Malam itu kamu menghitung sampai lewat tengah malam.
+N: Seratus juta bisa habis. Usaha yang sehat bisa memberi makan bertahun-tahun.
+# Jawaban
+@kantor
+K: Terima kasih, Pak. Usaha saya tidak dijual.
+O: Kalau begitu, besok harga es saya turunkan jadi tiga ratus.
+*ambruk
+N: Lebih murah dari modalmu sendiri.
+^
+K: Silakan, Pak. Pelanggan saya tidak cuma membeli harga.
+# Pelabuhan
+@pelabuhan
+N: Kamu tidak ikut perang harga. Kamu pergi mencari pembeli yang butuh diantar.
+T: Ini Kapten Jaya, suami adik saya. Kapalnya pulang tiap subuh.
+D: Berapa es yang dibutuhkan, Kapten?
+T: Katanya dua ratus bungkus. Setiap hari.
+*freezer
+K: Dua ratus... freezer kami tidak cukup.
+D: Gimana kalau beli dari pabrik, lalu kita yang antar?
+K: Dari orang yang mau menjatuhkan kita?
+^
+D: Dia punya es. Kita punya janji.
+K: Beri kami satu malam untuk menghitung, Bu.
+@pelabuhan
+N: Kontraknya tiga bulan. Kalau sekali saja terlambat, batal.
+N: Sanggupkah kalian? Tunggu episode enam.
 # Eps 4: Hujan dan Angka
 @gang
 N: Subuh itu hujan deras. Di gang sempit, gerobak es kalian dicegat.
