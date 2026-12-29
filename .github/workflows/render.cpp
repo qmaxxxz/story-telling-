@@ -106,4 +106,4 @@ void table(float cx,float hx){begin(V{cx,.6f,.55f},hx+.5f);
  for(float x=cx-hx+.35f;x<cx+hx;x+=.6f){cap(V{x,.80f,.55f},V{x,.87f,.55f},.035f,.042f,4,0);}
  done();}
 #include "latar.cpp"
-#include "adegan.cpp
+#include "adegan.cpp"
